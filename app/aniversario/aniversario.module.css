@@ -1,0 +1,188 @@
+.shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  width: 100%;
+  overflow: clip;
+  background-color: var(--stage-bg, var(--warm-black));
+  color: var(--paper-linen);
+  transition: background-color 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shell[data-mood="obsidian"] {
+  --stage-bg: var(--warm-black);
+}
+.shell[data-mood="envelope"] {
+  --stage-bg: #1c0c12;
+}
+.shell[data-mood="altitude"] {
+  --stage-bg: #0b0c18;
+}
+.shell[data-mood="roma"] {
+  --stage-bg: var(--roma-night);
+}
+.shell[data-mood="firenze"] {
+  --stage-bg: var(--firenze-night);
+}
+.shell[data-mood="wien"] {
+  --stage-bg: var(--wien-midnight);
+}
+.shell[data-mood="memories"] {
+  --stage-bg: #180d10;
+}
+
+/* Subtle tactile cotton-paper / 35mm film grain over the entire stage */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.065;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 85% 80% at 50% 45%,
+    transparent 42%,
+    rgba(10, 4, 8, 0.62) 100%
+  );
+}
+
+/* Heirloom linen cardstock texture */
+.linenCard {
+  position: relative;
+  color: var(--paper-ink);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(95, 62, 34, 0.032) 0px,
+      rgba(95, 62, 34, 0.032) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(95, 62, 34, 0.022) 0px,
+      rgba(95, 62, 34, 0.022) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(155deg, #faf1df 0%, #f1e1c3 52%, #e6cea7 100%);
+  box-shadow:
+    0 28px 70px rgba(8, 3, 6, 0.68),
+    0 2px 10px rgba(8, 3, 6, 0.35),
+    inset 0 1px 0 rgba(255, 252, 245, 0.85),
+    inset 0 -1px 0 rgba(120, 82, 46, 0.25);
+}
+
+/* Dark luxury envelope paper */
+.envelopeBody {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(212, 175, 55, 0.025) 0px,
+      rgba(212, 175, 55, 0.025) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    linear-gradient(165deg, #2b131d 0%, #1c0b12 60%, #13070c 100%);
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(232, 197, 110, 0.22),
+    inset 0 -2px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* 3D lit wax seal button */
+.waxSeal {
+  position: relative;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 34% 28%, #d64e62 0%, #9b1d32 38%, #67101f 78%, #470914 100%);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.65),
+    0 3px 6px rgba(0, 0, 0, 0.45),
+    inset 0 2px 4px rgba(255, 195, 195, 0.35),
+    inset 0 -4px 8px rgba(45, 5, 12, 0.75);
+}
+
+.waxSeal::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(244, 211, 142, 0.45);
+  box-shadow:
+    inset 0 2px 5px rgba(42, 6, 12, 0.65),
+    0 1px 2px rgba(255, 185, 195, 0.25);
+}
+
+/* Perforation scallops for the tear-off boarding pass stub */
+.perforation {
+  position: relative;
+  height: 1px;
+  border-top: 1.5px dashed rgba(74, 46, 26, 0.42);
+}
+
+.perforation::before,
+.perforation::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #1c0c12;
+  transform: translateY(-50%);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.perforation::before {
+  left: -12px;
+}
+
+.perforation::after {
+  right: -12px;
+}
+
+/* Split-flap mechanical digit cell for Countdown */
+.flapCell {
+  position: relative;
+  background: linear-gradient(180deg, #25151b 0%, #1a0e13 49.5%, #140a0e 50.5%, #201217 100%);
+  border: 1px solid rgba(212, 175, 55, 0.26);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 232, 180, 0.14);
+}
+
+.flapCell::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.72);
+  box-shadow: 0 1px 0 rgba(255, 224, 160, 0.08);
+}
+
+/* Tactile Polaroid frame */
+.polaroid {
+  background: linear-gradient(165deg, #fbf6eb 0%, #efe6d4 100%);
+  color: #2c1c17;
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.58),
+    0 4px 14px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.shell :is(button, a, input, [role="slider"]):focus-visible {
+  outline: 2px solid var(--roma-gold);
+  outline-offset: 4px;
+}

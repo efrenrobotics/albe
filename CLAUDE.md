@@ -14,37 +14,36 @@ No test suite is configured.
 
 ## Architecture
 
-Single-page Next.js app with a linear phase-based flow managed in `app/page.tsx`. The `phase` state drives which component renders inside `<AnimatePresence>`:
+Multi-journey Next.js 16 App Router gift site for Albeimar (`albeimar.xyz`). The homepage (`app/page.tsx`) renders `IslandHub` (`app/components/hub/IslandHub.tsx`), which links to three hand-built journeys — each using a local phase/act state machine inside `<AnimatePresence mode="wait">`:
 
-**countdown → landing → ask → celebration → adventure → gallery**
+1. **San Valentín (`/valentines`, `app/valentines/page.tsx`)**
+   - Phases: `countdown → landing → ask → celebration → adventure → gallery`
+   - `CountdownLock` unlocks Feb 13, 2026 1:15 PM CST (`?bypass=true`).
+   - Uses `MusicPlayer` (`/audio/se-vienen-cositas.mp3`) and `FloatingHearts`.
 
-- `CountdownLock` — locks the site until Feb 13, 2026 1:15 PM CST. Bypass with `?bypass=true` in the URL.
-- `LandingHero` — intro screen with Venezuelan-themed visuals.
-- `AskPrompt` — "Will you be my Valentine?" with a dodging No button (`NoButton.tsx`).
-- `Celebration` — confetti via `react-confetti-explosion`.
-- `AdventureReveal` — glassmorphism cards revealing the date plan.
-- `PhotoGallery` — final photo gallery phase.
+2. **Cumpleaños (`/birthday`, `app/birthday/page.tsx`)**
+   - Phases: `countdown → message → cake → flowers → concert → video`
+   - Uses `MusicPlayer` (`/audio/las-mananitas.mp3`) and `BirthdayParticles`.
 
-`MusicPlayer` and `FloatingHearts` persist across all post-countdown phases.
+3. **Aniversario (`/aniversario`, `app/aniversario/page.tsx`)**
+   - Hybrid tactile-artifact + continuous atmospheric short film celebrating 1 year (Dec 8, 2026) and the Europe trip (Rome, Florence, Vienna, Dec 9–19, 2026).
+   - Server Component `app/aniversario/page.tsx` checks for `/audio/aeropuerto.mp3` (and optional city ambient files) on disk and passes `availableAudio` to `AniversarioJourney.tsx`, so audio fails gracefully with zero console errors when tracks are absent.
+   - Typed trip data & unlock date live in `app/aniversario/data/trip.ts` (`UNLOCK_DATE` = Dec 8, 2026 00:00 CST; supports `?bypass=true` plus optional `&act=` and `&city=` preview params).
+   - Acts: `countdown → ritual (wax seal → linen boarding pass → gold-foil scratch → perforated tear-off stub) → despegue (3D globe Atlantic flight) → europa (custom Mid-Century gouache plates for Roma, Firenze, Wien with tactile coin toss, real-time sunset lighting/audio filter, and lantern ignition) → recuerdos (draggable Polaroid deck + 3 unexposed Europe frames) → final (3D closed gold loop morphing into ∞ + confetti)`.
+   - Audio engine (`app/aniversario/lib/audio.ts`) uses one shared Web Audio `AudioContext` created on the wax-seal gesture, with a lowpass filter, ducking/swell gain bus, and procedural Web Audio foley SFX.
 
 ## 3D Components
 
-All Three.js components live in `app/components/three/` and **must** be imported via `next/dynamic` with `ssr: false` — they use browser APIs unavailable during SSR. Example pattern used in `AskPrompt.tsx`:
-
-```ts
-const FloatingScene3D = dynamic(() => import("./three/FloatingScene3D"), { ssr: false });
-```
+All Three.js components (`app/components/three/` and `app/aniversario/components/three/`) **must** be imported via `next/dynamic` with `ssr: false` — they rely on browser WebGL APIs unavailable during SSR.
 
 ## Styling
 
-- **Tailwind CSS 4** — custom colors are defined in `globals.css` inside `@theme inline { }`, not in a `tailwind.config` file.
-- Key color tokens: `warm-black` (#1A0A10), `mexican-pink` (#E4007C), `soft-gold` (#D4AF37), `orchid-pink`/`orchid-purple`.
-- Utility classes defined in `globals.css`: `.text-gradient-gold`, `.text-gradient-pink`, `.glass-card`, `.animate-float-up`, `.animate-glow-pulse`, `.animate-shimmer`, `.animate-breathe`, `.animate-border-glow`.
-- `float-up` animation uses CSS custom properties `--duration` and `--float-opacity` set inline on each particle element.
+- **Tailwind CSS 4** — custom colors are defined in `app/globals.css` inside `:root` and `@theme inline { }`, not in a `tailwind.config` file.
+- Key color tokens: `warm-black` (`#1A0A10`), `mexican-pink` (`#E4007C`), `soft-gold` (`#D4AF37`), `orchid-pink`/`orchid-purple`, plus Aniversario tokens (`--paper-*`, `--wax-*`, `--roma-*`, `--firenze-*`, `--wien-*`).
 - Fonts: Geist Sans (`--font-sans`), Geist Mono (`--font-mono`), Playfair Display (`--font-serif`).
 
 ## Key Constraints
 
-- `useSearchParams()` requires a `<Suspense>` boundary — `CountdownLock` wraps its inner component for this reason.
-- All UI copy is in Spanish (Venezuelan dialect).
-- The app is entirely client-side (`"use client"` on `page.tsx`); `layout.tsx` is the only server component.
+- `useSearchParams()` requires a `<Suspense>` boundary.
+- All UI copy is in warm, informal Spanish (subtle Venezuelan touches welcome).
+- Mobile-first (`390×844`), `100dvh`, ≥44px tap targets, and `prefers-reduced-motion` support.

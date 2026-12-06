@@ -50,11 +50,18 @@ export default function IslandHub() {
               blobColor="#6B5B1A"
               delay={0.8}
             />
+            <Island
+              href="/aniversario"
+              label="Aniversario"
+              icon={<span>✈️</span>}
+              glowColor="rgba(212,175,55,0.55)"
+              blobColor="#7A3624"
+              delay={1.0}
+            />
           </div>
 
           {/* Locked islands — bottom row */}
           <div className="flex flex-wrap justify-center gap-8 sm:gap-12 md:gap-16">
-            <LockedIsland label="???" delay={1.0} />
             <LockedIsland label="???" delay={1.2} />
             <LockedIsland label="Próximamente..." delay={1.4} />
           </div>

@@ -27,6 +27,31 @@
   --soft-gold: #D4AF37;
   --orchid-purple: #B55FBA;
   --orchid-pink: #DA70D6;
+
+  /* Aniversario — Mid-Century European Gouache & Heirloom Stationery */
+  --paper-linen: #F5E9D3;
+  --paper-aged: #E4D0AE;
+  --paper-ink: #271613;
+  --wax-crimson: #8B1C2E;
+  --wax-highlight: #C93A4F;
+
+  --roma-night: #1C0D12;
+  --roma-terracotta: #C45C26;
+  --roma-ochre: #D99B3B;
+  --roma-gold: #E8C56E;
+  --roma-cream: #F6EAD4;
+
+  --firenze-night: #231117;
+  --firenze-terracotta: #C95E45;
+  --firenze-rose: #DF8D7E;
+  --firenze-cream: #F7E8D0;
+  --firenze-olive: #566348;
+
+  --wien-midnight: #0C162B;
+  --wien-twilight: #1E3259;
+  --wien-snow: #F3F0E8;
+  --wien-amber: #F5C26B;
+  --wien-gold: #D4AF37;
 }
 
 @theme inline {
@@ -52,6 +77,30 @@
   --color-soft-gold: var(--soft-gold);
   --color-orchid-purple: var(--orchid-purple);
   --color-orchid-pink: var(--orchid-pink);
+
+  --color-paper-linen: var(--paper-linen);
+  --color-paper-aged: var(--paper-aged);
+  --color-paper-ink: var(--paper-ink);
+  --color-wax-crimson: var(--wax-crimson);
+  --color-wax-highlight: var(--wax-highlight);
+
+  --color-roma-night: var(--roma-night);
+  --color-roma-terracotta: var(--roma-terracotta);
+  --color-roma-ochre: var(--roma-ochre);
+  --color-roma-gold: var(--roma-gold);
+  --color-roma-cream: var(--roma-cream);
+
+  --color-firenze-night: var(--firenze-night);
+  --color-firenze-terracotta: var(--firenze-terracotta);
+  --color-firenze-rose: var(--firenze-rose);
+  --color-firenze-cream: var(--firenze-cream);
+  --color-firenze-olive: var(--firenze-olive);
+
+  --color-wien-midnight: var(--wien-midnight);
+  --color-wien-twilight: var(--wien-twilight);
+  --color-wien-snow: var(--wien-snow);
+  --color-wien-amber: var(--wien-amber);
+  --color-wien-gold: var(--wien-gold);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
