@@ -40,7 +40,7 @@ countdown → message → cake → flowers → concert → video
 
 countdown → abrir → aeropuerto → despegue → roma → tren → florencia → vuelo-viena → viena → recuerdos → final
 
-- The route unlocks December 8, 2026 at midnight CST. Use `/aniversario?bypass=true` to start at Abrir. Add `&phase=<phase>` to preview an individual scene.
+- The route unlocks December 8, 2026 at 6:00 PM CST. Use `/aniversario?bypass=true` to start at Abrir. Add `&phase=<phase>` to preview an individual scene.
 - `app/aniversario/data/trip.ts` holds the itinerary, coordinates, and optional per-city dates, nights, and ambient tracks. Add city dates once confirmed.
 - `app/aniversario/page.tsx` checks which audio files exist at prerender time. The client journey uses one Web Audio context, unlocked on the Abrir tap. `/audio/aeropuerto.mp3` supplies the song. The engine, bells, train, splash, flap board, market chimes, and waltz are synthesized.
 - One lazy WebGL canvas handles takeoff and the finale. Reduced-motion and WebGL fallback scenes use SVG. The city scenes and travel transitions live in `app/aniversario/components/`.

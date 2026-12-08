@@ -1,6 +1,6 @@
 /** Trip config for the 1-year anniversary journey. Tweak dates/cities here. */
 
-export const UNLOCK_DATE = new Date("2026-12-08T00:00:00-06:00"); // Dec 8, 2026 00:00 CST
+export const UNLOCK_DATE = new Date("2026-12-08T18:00:00-06:00"); // Dec 8, 2026 6:00 PM CST
 
 export const MUSIC = {
   /** "Aeropuerto" by Camilo */
