@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
+import {
+  Fraunces,
+  Geist,
+  Geist_Mono,
+  Playfair_Display,
+} from "next/font/google";
+import Providers from "./components/Providers";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,9 +23,24 @@ const playfair = Playfair_Display({
   subsets: ["latin"],
 });
 
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin", "latin-ext"],
+  axes: ["opsz", "SOFT"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Albe \u2764\uFE0F",
+  title: {
+    default: "Para Albe",
+    template: "%s · Para Albe",
+  },
   description: "Algo especial solo para ti.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function RootLayout({
@@ -28,11 +49,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="dark">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} antialiased overflow-x-hidden`}
-      >
-        {children}
+    <html
+      lang="es"
+      className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} ${fraunces.variable} dark`}
+    >
+      <body className="antialiased overflow-x-hidden">
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
