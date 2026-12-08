@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { AnimatePresence } from "motion/react";
+import { getChapter } from "../lib/chapters";
 import MusicPlayer from "../components/MusicPlayer";
-import BirthdayCountdown from "./components/BirthdayCountdown";
+import ChapterGate from "../components/chapter/ChapterGate";
 import BirthdayParticles from "./components/BirthdayParticles";
 import BirthdayMessage from "./components/BirthdayMessage";
 import GiftRevealCake from "./components/GiftRevealCake";
@@ -19,8 +20,11 @@ type Phase =
   | "concert"
   | "video";
 
+const CUMPLE_CHAPTER = getChapter("cumple");
+
 export default function BirthdayPage() {
   const [phase, setPhase] = useState<Phase>("countdown");
+  const handleEnter = useCallback(() => setPhase("message"), []);
 
   return (
     <main className="min-h-[100dvh] bg-warm-black relative">
@@ -29,9 +33,11 @@ export default function BirthdayPage() {
 
       <AnimatePresence mode="wait">
         {phase === "countdown" && (
-          <BirthdayCountdown
+          <ChapterGate
             key="countdown"
-            onUnlock={() => setPhase("message")}
+            chapter={CUMPLE_CHAPTER}
+            title="Feliz Cumpleee"
+            onEnter={handleEnter}
           />
         )}
 

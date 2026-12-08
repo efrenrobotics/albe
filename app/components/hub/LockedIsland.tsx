@@ -1,66 +1,50 @@
-"use client";
-
-import { motion } from "motion/react";
+import { LOCKED_ISLAND_SHAPE } from "./island-shapes";
 
 interface LockedIslandProps {
-  label?: string;
-  delay?: number;
+  numeral?: string;
+  title?: string;
+  subtitle?: string;
 }
 
 export default function LockedIsland({
-  label = "???",
-  delay = 0,
+  numeral = "IV",
+  title = "Próximamente",
+  subtitle = "Por descubrir",
 }: LockedIslandProps) {
   return (
-    <motion.div
-      className="relative flex flex-col items-center cursor-not-allowed"
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 0.4, y: 0 }}
-      transition={{ delay, duration: 0.8, type: "spring", stiffness: 80 }}
+    <div
+      aria-label="Capítulo cuatro, próximamente"
+      className="hub-isla hub-isla-locked grid grid-cols-[112px_1fr] min-[900px]:grid-cols-1 min-[900px]:justify-items-center min-[900px]:text-center items-center gap-4 min-[900px]:gap-3 min-h-[44px] py-2"
     >
-      <motion.div
-        className="relative"
-        animate={{ y: [0, -5, 0] }}
-        transition={{
-          duration: 5 + delay,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
+      <svg
+        viewBox="0 0 200 160"
+        aria-hidden="true"
+        className="hub-isla-glyph block w-[112px] h-[90px] min-[900px]:w-[200px] min-[900px]:h-[160px] overflow-visible"
       >
-        {/* Island blob shape — desaturated */}
-        <svg
-          viewBox="0 0 200 180"
-          className="w-24 h-22 sm:w-28 sm:h-26 md:w-32 md:h-30"
+        <path
+          d={LOCKED_ISLAND_SHAPE.path}
+          fill="none"
+          stroke="var(--color-line-strong)"
+          strokeWidth={1.5}
+          strokeDasharray="3 6"
+          strokeLinecap="round"
+        />
+        <text
+          x={LOCKED_ISLAND_SHAPE.numeral.x}
+          y={LOCKED_ISLAND_SHAPE.numeral.y}
+          textAnchor="middle"
+          className="font-display italic font-light text-[30px] min-[900px]:text-[36px] fill-fg-muted"
         >
-          <path
-            d="M100,15 C140,10 185,35 190,75 C195,115 170,155 130,165 C90,175 30,165 15,125 C0,85 60,20 100,15 Z"
-            fill="rgba(60,30,45,0.6)"
-            stroke="rgba(100,60,80,0.3)"
-            strokeWidth="1"
-          />
-        </svg>
+          {numeral}
+        </text>
+      </svg>
 
-        {/* Lock icon */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <svg
-            viewBox="0 0 24 24"
-            className="w-8 h-8 sm:w-9 sm:h-9 text-white/30"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-          </svg>
-        </div>
-      </motion.div>
-
-      {/* Label */}
-      <span className="mt-2 text-xs sm:text-sm font-serif text-white/30 tracking-wide">
-        {label}
+      <span className="block">
+        <h2 className="font-display italic font-light text-[length:var(--text-title)] leading-[1.15] tracking-[-0.005em] text-fg-muted">
+          {title}
+        </h2>
+        <p className="mapa-label mt-1">{subtitle}</p>
       </span>
-    </motion.div>
+    </div>
   );
 }

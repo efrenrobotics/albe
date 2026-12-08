@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { AnimatePresence } from "motion/react";
+import { getChapter } from "../lib/chapters";
 import MusicPlayer from "../components/MusicPlayer";
 import FloatingHearts from "../components/FloatingHearts";
-import CountdownLock from "../components/CountdownLock";
+import ChapterGate from "../components/chapter/ChapterGate";
 import LandingHero from "../components/LandingHero";
 import AskPrompt from "../components/AskPrompt";
 import Celebration from "../components/Celebration";
@@ -19,19 +20,31 @@ type Phase =
   | "adventure"
   | "gallery";
 
-export default function Home() {
+const VALENTIN_CHAPTER = getChapter("valentin");
+
+const VALENTIN_PHOTO = {
+  src: "/photos/rooftop.JPG",
+  alt: "Albe y Efren en una azotea de noche, con la ciudad detrás",
+  caption: "Mi vista favorita (eres tú)",
+} as const;
+
+export default function ValentinesPage() {
   const [phase, setPhase] = useState<Phase>("countdown");
+  const handleEnter = useCallback(() => setPhase("landing"), []);
 
   return (
     <main className="min-h-[100dvh] bg-warm-black relative">
-      <MusicPlayer />
+      {phase !== "countdown" && <MusicPlayer />}
       {phase !== "countdown" && <FloatingHearts />}
 
       <AnimatePresence mode="wait">
         {phase === "countdown" && (
-          <CountdownLock
+          <ChapterGate
             key="countdown"
-            onUnlock={() => setPhase("landing")}
+            chapter={VALENTIN_CHAPTER}
+            title="Se vienen cositas"
+            photo={VALENTIN_PHOTO}
+            onEnter={handleEnter}
           />
         )}
 

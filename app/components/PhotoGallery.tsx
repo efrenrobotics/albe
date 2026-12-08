@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
 import OrchidDecoration from "./svg/OrchidDecoration";
@@ -13,12 +14,12 @@ const PHOTOS: Photo[] = [
   { src: "/photos/brazo.jpg", caption: "Nuestra primera aventura" },
   {
     src: "/photos/cangrejo.jpg",
-    caption: "Esa vez que nos reimos demasiado",
+    caption: "Esa vez que nos reímos demasiado",
   },
-  { src: "/photos/rooftop.JPG", caption: "Mi vista favorita (eres tu)" },
+  { src: "/photos/rooftop.JPG", caption: "Mi vista favorita (eres tú)" },
   { src: "/photos/botas.JPG", caption: "Buenos recuerdos" },
   { src: "/photos/navidad.jpg", caption: "Twins" },
-  { src: "/photos/vaqueros.JPG", caption: "Mas por venir... 💕" },
+  { src: "/photos/vaqueros.JPG", caption: "Más por venir... 💕" },
 ];
 
 function PhotoCard({ photo, index }: { photo: Photo; index: number }) {
@@ -51,11 +52,13 @@ function PhotoCard({ photo, index }: { photo: Photo; index: number }) {
         boxShadow: "0 8px 30px rgba(212, 175, 55, 0.15)",
       }}
     >
-      <div className="aspect-square lg:aspect-auto lg:h-full overflow-hidden">
-        <img
+      <div className="relative aspect-square lg:aspect-auto lg:h-full overflow-hidden">
+        <Image
           src={photo.src}
           alt={photo.caption}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          fill
+          sizes="(max-width: 768px) 50vw, 256px"
+          className="object-cover transition-transform duration-500 group-hover:scale-110"
         />
       </div>
       {/* Caption overlay on hover */}

@@ -1,93 +1,85 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "motion/react";
+import {
+  type Chapter,
+  formatLongDate,
+  formatLongDateWithYear,
+  formatShortDate,
+} from "../../lib/chapters";
+import ChapterStatus from "./ChapterStatus";
+import { ISLAND_SHAPES } from "./island-shapes";
 
 interface IslandProps {
-  href: string;
-  label: string;
-  icon: React.ReactNode;
-  glowColor: string;
-  blobColor: string;
-  delay?: number;
+  chapter: Chapter;
+  shape: 0 | 1 | 2;
+  now: number;
 }
 
-export default function Island({
-  href,
-  label,
-  icon,
-  glowColor,
-  blobColor,
-  delay = 0,
-}: IslandProps) {
+export default function Island({ chapter, shape, now }: IslandProps) {
+  const geom = ISLAND_SHAPES[shape];
+  const isLockedAtRender = now < chapter.opensAt.getTime();
+  const ariaDate = isLockedAtRender
+    ? `se abre el ${formatLongDate(chapter.opensAt)}`
+    : formatLongDateWithYear(chapter.opensAt);
+
   return (
-    <motion.div
-      className="relative flex flex-col items-center"
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay, duration: 0.8, type: "spring", stiffness: 80 }}
+    <Link
+      href={chapter.href}
+      aria-label={`Capítulo ${chapter.ordinalEs}, ${chapter.title}, ${ariaDate}`}
+      className="hub-isla grid grid-cols-[112px_1fr] min-[900px]:grid-cols-1 min-[900px]:justify-items-center min-[900px]:text-center items-center gap-4 min-[900px]:gap-3 no-underline min-h-[44px] py-2"
     >
-      <Link href={href} className="group flex flex-col items-center gap-3">
-        <motion.div
-          className="relative cursor-pointer"
-          animate={{ y: [0, -8, 0] }}
-          transition={{
-            duration: 4 + delay,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          whileHover={{ scale: 1.08 }}
-        >
-          {/* Glow effect */}
-          <div
-            className="absolute inset-0 rounded-full blur-2xl opacity-40 group-hover:opacity-70 transition-opacity duration-500"
-            style={{ background: glowColor, transform: "scale(1.3)" }}
+      <svg
+        viewBox="0 0 200 160"
+        aria-hidden="true"
+        className="hub-isla-glyph block w-[112px] h-[90px] min-[900px]:w-[200px] min-[900px]:h-[160px] overflow-visible"
+      >
+        <path
+          d={geom.path}
+          fill="var(--color-surface)"
+          stroke={chapter.tint}
+          strokeWidth={1.5}
+        />
+        <path
+          d={geom.path}
+          transform={`translate(${geom.center.x} ${geom.center.y}) scale(0.74) translate(${-geom.center.x} ${-geom.center.y})`}
+          fill="none"
+          stroke={chapter.tint}
+          strokeOpacity={0.45}
+        />
+        <path
+          d={geom.path}
+          transform={`translate(${geom.center.x} ${geom.center.y}) scale(0.5) translate(${-geom.center.x} ${-geom.center.y})`}
+          fill="none"
+          stroke={chapter.tint}
+          strokeOpacity={0.25}
+        />
+        {geom.islets.map((islet, index) => (
+          <circle
+            key={index}
+            cx={islet.cx}
+            cy={islet.cy}
+            r={islet.r}
+            fill={islet.filled ? "var(--color-surface)" : "none"}
+            stroke={chapter.tint}
+            strokeOpacity={islet.filled ? undefined : 0.6}
           />
+        ))}
+        <text
+          x={geom.numeral.x}
+          y={geom.numeral.y}
+          textAnchor="middle"
+          className="font-display italic font-light text-[30px] min-[900px]:text-[36px] fill-fg"
+        >
+          {chapter.numeral}
+        </text>
+      </svg>
 
-          {/* Island blob shape */}
-          <svg
-            viewBox="0 0 200 180"
-            className="w-36 h-32 sm:w-44 sm:h-40 md:w-52 md:h-48 relative z-10"
-          >
-            <defs>
-              <linearGradient
-                id={`island-grad-${label}`}
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="100%"
-              >
-                <stop offset="0%" stopColor={blobColor} stopOpacity="0.9" />
-                <stop offset="100%" stopColor={blobColor} stopOpacity="0.5" />
-              </linearGradient>
-              <filter id={`shadow-${label}`}>
-                <feDropShadow
-                  dx="0"
-                  dy="4"
-                  stdDeviation="6"
-                  floodColor={glowColor}
-                  floodOpacity="0.3"
-                />
-              </filter>
-            </defs>
-            <path
-              d="M100,15 C140,10 185,35 190,75 C195,115 170,155 130,165 C90,175 30,165 15,125 C0,85 60,20 100,15 Z"
-              fill={`url(#island-grad-${label})`}
-              filter={`url(#shadow-${label})`}
-            />
-          </svg>
-
-          {/* Icon overlay */}
-          <div className="absolute inset-0 z-20 flex items-center justify-center text-4xl sm:text-5xl">
-            {icon}
-          </div>
-        </motion.div>
-
-        {/* Label */}
-        <span className="text-sm sm:text-base font-serif font-semibold text-white/90 tracking-wide group-hover:text-white transition-colors">
-          {label}
-        </span>
-      </Link>
-    </motion.div>
+      <span className="block">
+        <h2 className="hub-isla-title font-display text-[length:var(--text-title)] font-normal leading-[1.15] tracking-[-0.005em] text-fg">
+          {chapter.title}
+        </h2>
+        <p className="mapa-label mt-1">{formatShortDate(chapter.opensAt)}</p>
+        <ChapterStatus opensAtIso={chapter.opensAt.toISOString()} />
+      </span>
+    </Link>
   );
 }
